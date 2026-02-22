@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Nazwa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #1a1a1a;
+            --dark: #2d2d2d;
+            --gray: #555555;
+            --light-gray: #999999;
+            --cream: #f5f5f0;
+            --gold: #b8956e;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--cream);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Subtle floating elements */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatParticle 12s linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh);
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 60px 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 1.2s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 400;
+            color: var(--black);
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+        }
+
+        .header .from {
+            color: var(--gray);
+            font-style: italic;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        /* Decorative line */
+        .line {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 25px auto;
+            animation: expandLine 1s ease 0.5s forwards;
+            transform: scaleX(0);
+        }
+
+        @keyframes expandLine {
+            to { transform: scaleX(1); }
+        }
+
+        /* Letter */
+        .letter {
+            background: #fff;
+            padding: 55px 45px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.06);
+            border-radius: 4px;
+            position: relative;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .letter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--black);
+        }
+
+        /* Content */
+        .content {
+            color: var(--dark);
+            line-height: 2.2;
+            font-size: 1.1rem;
+        }
+
+        .content p {
+            margin-bottom: 25px;
+            text-align: justify;
+            opacity: 0;
+            animation: slideIn 0.8s ease forwards;
+        }
+
+        .content p:nth-child(1) { animation-delay: 0.8s; }
+        .content p:nth-child(2) { animation-delay: 1.1s; }
+        .content p:nth-child(3) { animation-delay: 1.4s; }
+        .content p:nth-child(4) { animation-delay: 1.7s; }
+        .content p:nth-child(5) { animation-delay: 2s; }
+        .content p:nth-child(6) { animation-delay: 2.3s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .content .highlight {
+            color: var(--black);
+            font-style: italic;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        /* Signature */
+        .signature {
+            margin-top: 50px;
+            text-align: right;
+            font-style: italic;
+            color: var(--gray);
+            opacity: 0;
+            animation: slideIn 0.8s ease 2.6s forwards;
+        }
+
+        .signature .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--black);
+            margin-top: 8px;
+            letter-spacing: 2px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 45px;
+            color: var(--light-gray);
+            font-size: 0.9rem;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 1s ease 3s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+            
+            .letter {
+                padding: 40px 28px;
+            }
+            
+            .content {
+                font-size: 1.02rem;
+                line-height: 2;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Subtle Particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Hai, Nazwa.</h1>
+            <div class="line"></div>
+            <p class="from">— dari Ruri</p>
+        </div>
+
+        <!-- Letter -->
+        <div class="letter">
+            <div class="content">
+                <p>Ini Ruri. Gue tau ini mungkin keliatan random banget, dan mungkin lu juga udah bisa nebak suatu hari gue bakal muncul lagi kaya gini. Gue juga sadar mungkin di mata lu gue cuma orang yang dateng, ilang, terus dateng lagi. Dan kalau itu bikin lu ngerasa aneh atau capek, gue ngerti kok.</p>
+
+                <p>Jujur, salah satu alasan gue nulis ini karena <span class="highlight">gue gak mau lagi jadi orang yang ninggalin tanpa kejelasan</span>. Dulu waktu gue nunjukkin rasa suka gue ke lu dan segala effort yang gue lakuin, itu semua tulus. Tapi setelah itu gue malah ghosting dan gak ngasih penjelasan yang layak. Itu salah gue, dan sampai sekarang gue masih ngerasa bersalah soal itu. Mungkin waktu itu gue belum cukup dewasa buat ngadepin perasaan gue sendiri.</p>
+
+                <p>Selama kita gak contact, gue ketemu banyak orang, kenal banyak cewe di sekolah, bahkan sempet deket juga. Tapi entah kenapa <span class="highlight">rasanya beda</span>. Gak pernah bener-bener "klik", gak pernah ada spark yang bertahan lama. Dan tiap semuanya selesai, gue malah ngerasa kosong. Bukan karena mereka kurang, tapi karena ada bagian dari diri gue yang ternyata belum selesai sama masa lalu gue.</p>
+
+                <p>Gue gak nulis ini buat maksa lu nerima gue lagi atau langsung balik kaya dulu. Gue cuma pengen jujur sama apa yang gue rasain sekarang. Ternyatasampai hari ini, <span class="highlight">gue masih ada rasa itu</span>. Mungkin gak se-impulsif dulu, mungkin sekarang lebih tenang, tapi tetap ada.</p>
+
+                <p>Kalau lu udah bahagia sama jalan hidup lu sekarang, gue bakal hormatin itu sepenuhnya. Tapi kalau masih ada sedikit ruang buat gue sekadar ngobrol lagi, mulai pelan-pelan tanpa ekspektasi berlebihan, <span class="highlight">gue mau coba lagi — kali ini dengan versi gue yang lebih dewasa dan lebih ngerti cara ngehargain orang</span>.</p>
+
+                <p>Apapun jawaban lu nanti, gue bakal terima. Setidaknya kali ini <span class="highlight">gue gak lari dari perasaan gue sendiri</span>.</p>
+            </div>
+
+            <div class="signature">
+                <p>Dengan segala kesungguhan,</p>
+                <p class="name">Ruri</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <p class="footer">dari hati yang tulus</p>
+    </div>
+
+    <script>
+        // Create subtle floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 12 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 8) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Initialize
+        createParticles();
+    </script>
+</body>
+</html>
